@@ -8,10 +8,26 @@ html.lenis { scroll-behavior: auto; }
    tab show where you are. Scrolling itself is untouched. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
-.rail--nav .rail__nav { gap: 1.9rem; }
-/* Lower screens (laptops): closer together, so all six still fit. */
-@media (max-height: 860px) { .rail--nav .rail__nav { gap: 1rem; } }
-@media (max-height: 800px) { .rail--nav .rail__nav { gap: 0.5rem; } }
+.rail--nav .rail__nav { gap: 1.45rem; }
+/* Lower screens (laptops): closer together, so the rail items still fit. */
+@media (max-height: 980px) {
+  .rail { padding-block: 0.7rem; }
+  .rail--nav .rail__nav { gap: 0.55rem; }
+  .rail__nav a { padding: 0.35rem 0.2rem; }
+  .rail__nav a.nav-portal { padding: 0.45rem 0.22rem; letter-spacing: 0.08em; }
+}
+@media (max-height: 820px) {
+  .rail { padding-block: 0.4rem; }
+  .rail--nav .rail__nav { gap: 0.28rem; }
+  .rail__nav a { padding: 0.22rem 0.15rem; letter-spacing: 0.12em; }
+  .rail__nav a.nav-portal { padding: 0.32rem 0.18rem; letter-spacing: 0.06em; }
+}
+@media (max-height: 720px) {
+  .rail { padding-block: 0.25rem; }
+  .rail--nav .rail__nav { gap: 0.12rem; }
+  .rail__nav a { padding: 0.12rem 0.12rem; font-size: 0.72rem; letter-spacing: 0.1em; }
+  .rail__nav a.nav-portal { padding: 0.22rem 0.14rem; font-size: 0.7rem; letter-spacing: 0.05em; }
+}
 
 .walk { position: relative; }
 /* Rail link target for the services: part way into the walk, where they begin. */
@@ -29,9 +45,9 @@ html::-webkit-scrollbar { display: none; }
   width: min(34rem, 42vw);
   padding: 2.25rem 2.5rem 2.4rem;
   box-sizing: border-box;
-  background: rgb(20 36 33 / 0.9);
+  background: color-mix(in srgb, var(--overlay) 90%, transparent);
   border-top: 3px solid var(--messing);
-  box-shadow: 0 2px 6px rgb(8 14 12 / 0.2), 0 18px 48px rgb(8 14 12 / 0.28);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--waldgruen) 20%, transparent), 0 18px 48px color-mix(in srgb, var(--waldgruen) 28%, transparent);
   will-change: opacity, transform;
 }
 /* The stops' frame: the whole stage, so each card is placed as before. */
@@ -41,7 +57,7 @@ html::-webkit-scrollbar { display: none; }
 .stops .stop { cursor: pointer; }
 .stops .stop :is(h2, h3) { transition: color 200ms var(--ease); }
 .stops .stop:hover :is(h2, h3) { color: var(--kalkstein); }
-.stops .stop:hover { background: rgb(20 36 33 / 0.95); }
+.stops .stop:hover { background: color-mix(in srgb, var(--overlay) 95%, transparent); }
 .stop--mid-left     { left: var(--gutter); top: 50%; translate: 0 -50%; }
 .stop--top-right    { right: calc(var(--gutter) + var(--rail) + 2.5rem); top: 16vh; }
 .stop--bottom-left  { left: var(--gutter); bottom: 10vh; }
@@ -90,7 +106,7 @@ html::-webkit-scrollbar { display: none; }
     display: grid; grid-template-rows: auto 0fr; row-gap: 0;
     padding: 0.9rem 1.5rem;
     border-top-color: transparent;
-    background: rgb(20 36 33 / 0.62);
+    background: color-mix(in srgb, var(--overlay) 62%, transparent);
     box-shadow: none;
     transition: grid-template-rows 450ms var(--ease), row-gap 450ms var(--ease),
       background-color 450ms var(--ease), border-color 450ms var(--ease), box-shadow 450ms var(--ease);
@@ -109,8 +125,8 @@ html::-webkit-scrollbar { display: none; }
   .stops .stop.is-current {
     grid-template-rows: auto 1fr; row-gap: 0.7rem;
     border-top-color: var(--messing);
-    background: rgb(20 36 33 / 0.92);
-    box-shadow: 0 2px 6px rgb(8 14 12 / 0.2), 0 18px 48px rgb(8 14 12 / 0.28);
+    background: color-mix(in srgb, var(--overlay) 92%, transparent);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--waldgruen) 20%, transparent), 0 18px 48px color-mix(in srgb, var(--waldgruen) 28%, transparent);
   }
   .stops .stop.is-current :is(h2, h3) { color: var(--kalkstein); }
   .stops .stop.is-current p { opacity: 1; transition-delay: 120ms; }
@@ -124,10 +140,10 @@ html::-webkit-scrollbar { display: none; }
 .walk-steps {
   position: fixed; z-index: 39; right: var(--rail); bottom: 2rem;
   display: flex; flex-direction: column;
-  background: rgb(20 36 33 / 0.92);
+  background: color-mix(in srgb, var(--overlay) 92%, transparent);
   border: 1.5px solid var(--messing); border-right: 0;
   border-radius: 0.9rem 0 0 0.9rem; overflow: hidden;
-  box-shadow: 0 2px 6px rgb(8 14 12 / 0.2), 0 12px 32px rgb(8 14 12 / 0.28);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--waldgruen) 20%, transparent), 0 12px 32px color-mix(in srgb, var(--waldgruen) 28%, transparent);
   visibility: hidden; transform: translateX(calc(100% + 1rem));
   transition: transform 500ms var(--ease), visibility 0s 500ms;
   --step-h: 3.25rem;
@@ -165,12 +181,12 @@ html::-webkit-scrollbar { display: none; }
 /* ----------------------------------------------------------------- sheets -- */
 .sheet {
   position: relative; z-index: 3;
-  background: var(--kalkstein); color: var(--graphit);
+  background: var(--kalkstein); color: var(--waldgruen);
   /* Top: sections are landed on at their top, so leave room under the fixed logo. */
   padding: clamp(8.5rem, 5rem + 8vw, 12rem) calc(var(--gutter) + var(--rail)) clamp(5rem, 11vw, 9rem) var(--gutter);
   border-top: 1px solid color-mix(in srgb, var(--patina) 18%, transparent);
 }
-.sheet--about { background: color-mix(in srgb, var(--kalkstein) 70%, #fff); }
+.sheet--about { background: color-mix(in srgb, var(--kalkstein) 70%, var(--weiss)); }
 .sheet--dark { background: var(--patina); color: var(--kalkstein); padding-bottom: 0; }
 .sheet__inner { max-width: 72rem; margin-inline: auto; }
 .sheet h2 {
@@ -196,7 +212,7 @@ html::-webkit-scrollbar { display: none; }
 .steps h3 { margin: 0; color: var(--patina); font-size: 1.15rem; font-weight: 700; text-align: center; }
 .steps p {
   margin: 0.7rem 0 0;
-  color: var(--graphit);
+  color: var(--waldgruen);
   font-size: 0.92rem;
   line-height: 1.45;
   text-align: center;
@@ -211,7 +227,7 @@ html::-webkit-scrollbar { display: none; }
 /* Cycling (phases.ts): one step at a time is lit, the others' titles recede. */
 .steps.is-cycling h3 { transition: color 800ms var(--ease); }
 .steps.is-cycling h3::before { transition: background-color 800ms var(--ease), transform 800ms var(--ease); }
-.steps.is-cycling li:not(.is-active) h3 { color: color-mix(in srgb, var(--patina) 40%, var(--kalkstein)); }
+.steps.is-cycling li:not(.is-active) h3 { color: var(--salbei); }
 .steps.is-cycling li.is-active h3::before {
   background-color: color-mix(in srgb, var(--messing) 22%, var(--kalkstein)); transform: scale(1.1);
 }
@@ -236,7 +252,7 @@ html::-webkit-scrollbar { display: none; }
 .phase-show__next {
   position: absolute; right: 0.9rem; bottom: 0.9rem; z-index: 1;
   width: 1.6rem; height: 1.6rem; rotate: -90deg;
-  fill: rgb(20 36 33 / 0.55); stroke-width: 2.5;
+  fill: color-mix(in srgb, var(--overlay) 55%, transparent); stroke-width: 2.5;
 }
 .phase-show__next circle { stroke: color-mix(in srgb, var(--kalkstein) 35%, transparent); }
 .phase-show__next .phase-show__fill {
@@ -270,7 +286,7 @@ html::-webkit-scrollbar { display: none; }
   display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 1rem 0;
   border-bottom: 1px solid color-mix(in srgb, var(--patina) 18%, transparent);
 }
-.facts dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--messing-ink); padding-top: 0.2rem; }
+.facts dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--salbei); padding-top: 0.2rem; }
 .facts dd { margin: 0; line-height: 1.55; }
 
 .kontakt { max-width: 44rem; }
@@ -293,9 +309,9 @@ html::-webkit-scrollbar { display: none; }
 .kontakt__list div:last-child { border-bottom: 0; }
 .kontakt__list dt {
   display: flex; align-items: center; gap: 0.4rem;
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--messing); padding-top: 0.2rem;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--messing-on-dark); padding-top: 0.2rem;
 }
-.kontakt-icon { width: 1.35rem; height: 1.35rem; flex: none; color: var(--messing); }
+.kontakt-icon { width: 1.35rem; height: 1.35rem; flex: none; color: var(--messing-on-dark); }
 .kontakt__list dd { margin: 0; }
 .kontakt__list a { color: var(--kalkstein); font-weight: 700; text-decoration-color: var(--messing); text-underline-offset: 0.3em; }
 
@@ -309,9 +325,18 @@ html::-webkit-scrollbar { display: none; }
 /* On the dark footer: the Kalkstein negative of the logo, straight on the green. */
 .foot__logo { display: block; width: clamp(7.5rem, 11vw, 10rem); }
 .foot__logo img { display: block; width: 100%; height: auto; }
-.foot__legal { display: flex; gap: 1.5rem; }
+.foot__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .foot__legal a { color: var(--kalkstein); text-decoration: none; border-bottom: 1px solid var(--messing); padding-block: 0.3rem; }
-.foot__legal a:hover { color: var(--messing); }
+.foot__legal a:hover { color: var(--messing-on-dark); }
+.foot__legal a.nav-portal {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0.45rem 0.85rem;
+  border: 1px solid var(--messing); border-bottom-width: 1px;
+  color: var(--messing-on-dark);
+  font-family: "Montserrat", sans-serif; font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.04em; line-height: 1; white-space: nowrap; text-decoration: none;
+}
+.foot__legal a.nav-portal:hover { background: var(--messing); color: var(--waldgruen); }
 
 /* ------------------------------------------------------------------ brand -- */
 /* The small logo, a tab on the left edge: the mirror of the up/down tab,
@@ -323,7 +348,7 @@ html::-webkit-scrollbar { display: none; }
   padding: 0.6rem 0.85rem 0.55rem var(--gutter); box-sizing: content-box;
   background: var(--kalkstein);
   border: 1.5px solid var(--messing); border-left: 0; border-radius: 0 0.9rem 0.9rem 0;
-  box-shadow: 0 2px 6px rgb(8 14 12 / 0.2), 0 12px 32px rgb(8 14 12 / 0.28);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--waldgruen) 20%, transparent), 0 12px 32px color-mix(in srgb, var(--waldgruen) 28%, transparent);
   opacity: 0; visibility: hidden; transform: translateX(calc(-100% - 1rem));
   transition: opacity 400ms var(--ease), transform 500ms var(--ease), visibility 0s 500ms;
 }
@@ -350,7 +375,7 @@ html::-webkit-scrollbar { display: none; }
 .dots__dot::before {
   content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%;
   border: 1.5px solid var(--kalkstein); box-sizing: border-box;
-  box-shadow: 0 0 0 0.5px rgb(8 14 12 / 0.25), 0 1px 3px rgb(8 14 12 / 0.45);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--waldgruen) 25%, transparent), 0 1px 3px color-mix(in srgb, var(--waldgruen) 45%, transparent);
   transition: transform 200ms var(--ease), background-color 200ms var(--ease),
     border-color 300ms var(--ease), box-shadow 300ms var(--ease);
 }
@@ -367,12 +392,12 @@ html::-webkit-scrollbar { display: none; }
   padding: 0.45rem 0.8rem; border-radius: 0.4rem;
   white-space: nowrap; pointer-events: none;
   font-size: 0.85rem; font-weight: 600; letter-spacing: 0.01em; color: var(--kalkstein);
-  background: rgb(20 36 33 / 0.92);
-  box-shadow: 0 2px 6px rgb(8 14 12 / 0.2), 0 10px 24px rgb(8 14 12 / 0.25);
+  background: color-mix(in srgb, var(--overlay) 92%, transparent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--waldgruen) 20%, transparent), 0 10px 24px color-mix(in srgb, var(--waldgruen) 25%, transparent);
   translate: 0.75rem -50%; opacity: 0; clip-path: inset(0 0 0 100% round 0.4rem);
   transition: translate 300ms var(--ease), opacity 200ms var(--ease), clip-path 300ms var(--ease);
 }
-.dots__dot[aria-current] .dots__label { color: var(--messing); }
+.dots__dot[aria-current] .dots__label { color: var(--messing-on-dark); }
 .dots__dot:focus-visible .dots__label { translate: 0 -50%; opacity: 1; clip-path: inset(0 round 0.4rem); }
 @media (hover: hover) {
   .dots__dot:hover .dots__label { translate: 0 -50%; opacity: 1; clip-path: inset(0 round 0.4rem); }
@@ -419,13 +444,13 @@ html::-webkit-scrollbar { display: none; }
     display: grid; grid-template-rows: auto 0fr; row-gap: 0;
     padding: 0.1rem 0.85rem;
     border-top: 3px solid transparent;
-    background: rgb(20 36 33 / 0.82);
+    background: color-mix(in srgb, var(--overlay) 82%, transparent);
     box-shadow: none;
     transition: grid-template-rows 250ms ease, background-color 250ms ease, border-color 250ms ease;
   }
   .stops .stop :is(h2, h3) {
     margin: 0; font-size: 1.05rem; line-height: 1.2; font-weight: 700;
-    color: #d0c9bc;
+    color: color-mix(in srgb, var(--kalkstein) 72%, var(--salbei));
     transition: color 250ms ease;
   }
   .stops .stop p {
@@ -436,7 +461,7 @@ html::-webkit-scrollbar { display: none; }
   .stops .stop.is-current {
     grid-template-rows: auto 1fr; row-gap: 0.35rem;
     border-top-color: var(--messing);
-    background: rgb(20 36 33 / 0.9);
+    background: color-mix(in srgb, var(--overlay) 90%, transparent);
     padding-bottom: 0.75rem;
   }
   .stops .stop.is-current :is(h2, h3) { color: var(--kalkstein); }
@@ -514,13 +539,23 @@ html::-webkit-scrollbar { display: none; }
     text-decoration: none;
   }
   .walk-nav a:first-child { border-top: 0; }
+  .walk-nav a.nav-portal {
+    display: inline-flex; align-items: center; justify-content: center;
+    align-self: flex-start;
+    min-height: 44px; margin: 0.45rem 0 0.2rem; padding: 0.45rem 0.9rem;
+    border: 1px solid var(--messing);
+    color: var(--messing-ink);
+    font-family: "Montserrat", sans-serif; font-size: 0.92rem; font-weight: 700;
+    letter-spacing: 0.04em; line-height: 1; white-space: nowrap;
+  }
+  .walk-nav a.nav-portal:hover { background: var(--messing); color: var(--waldgruen); }
 
   /* One card per planning step. A sideways flick stays inside the row. */
   #planung.is-carousel-on .steps-hint {
     display: block;
     margin: 0.85rem 0 0;
     text-align: center;
-    color: var(--messing);
+    color: var(--messing-ink);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -551,7 +586,7 @@ html::-webkit-scrollbar { display: none; }
     scroll-snap-align: start;
     scroll-snap-stop: normal;
     padding: 1.15rem 1.1rem 1.3rem;
-    background: color-mix(in srgb, var(--kalkstein) 70%, #fff);
+    background: color-mix(in srgb, var(--kalkstein) 70%, var(--weiss));
     border-top: 1.5px solid var(--messing);
   }
   #planung .steps.is-carousel li::before { display: none; }
@@ -604,7 +639,7 @@ html::-webkit-scrollbar { display: none; }
   #planung .steps li p { display: none; }
   #planung .steps__now + p {
     display: block; margin: 0 0 1.1rem; text-align: left;
-    font-size: 1rem; line-height: 1.5; color: var(--graphit);
+    font-size: 1rem; line-height: 1.5; color: var(--waldgruen);
   }
   .steps.is-cycling li.is-locked h3::after { top: calc(var(--ring) / 2); }
   .phase-show { margin-top: 0; }

@@ -1,5 +1,5 @@
 /* Zürn Gartenanlagen · Impressum und Datenschutz
-   Patina & Messing, Montserrat Regular/Bold */
+   Official Styleguide tokens, Montserrat Regular/Bold */
 
 @font-face {
   font-family: "Montserrat";
@@ -18,15 +18,18 @@
 }
 
 :root {
-  --patina: #1f3a36;
-  --salbei: #a8b0a4;
-  --messing: #b99a63;
-  --kalkstein: #e8e3d9;
-  --graphit: #292b2a;
+  --waldgruen: #0b2012;
+  --patina: #183330;
+  --salbei: #50645d;
+  --messing: #af8b5b;
+  --kalkstein: #e6dfd4;
+  --weiss: #ffffff;
 
-  --ink-soft: color-mix(in srgb, var(--graphit) 78%, var(--kalkstein));
-  --line: color-mix(in srgb, var(--patina) 20%, transparent);
-  --line-strong: color-mix(in srgb, var(--patina) 70%, transparent);
+  --ink-soft: var(--salbei);
+  --messing-ink: color-mix(in srgb, var(--messing) 60%, var(--waldgruen));
+  --messing-on-dark: color-mix(in srgb, var(--messing) 92%, var(--kalkstein));
+  --line: color-mix(in srgb, var(--salbei) 38%, transparent);
+  --line-strong: color-mix(in srgb, var(--patina) 55%, transparent);
 
   --measure: 72rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
@@ -62,7 +65,7 @@ body {
   font-family: "Montserrat", sans-serif;
   font-size: var(--text-body);
   line-height: 1.65;
-  color: var(--graphit);
+  color: var(--waldgruen);
   background: var(--kalkstein);
   color-scheme: light;
   overflow-x: clip;
@@ -204,12 +207,43 @@ section[id] {
   font-size: 0.92rem;
   text-decoration: none;
   text-underline-offset: 0.4em;
+  white-space: nowrap;
 }
 
 .nav a:hover {
   text-decoration: underline;
   text-decoration-color: var(--messing);
   text-decoration-thickness: 1px;
+}
+
+.nav-portal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--messing);
+  color: var(--messing-ink);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+}
+
+.nav a.nav-portal {
+  padding: 0.45rem 0.9rem;
+  color: var(--messing-ink);
+}
+
+.nav a.nav-portal:hover,
+.nav-portal:hover {
+  background: var(--messing);
+  color: var(--waldgruen);
+  text-decoration: none;
 }
 
 .header-phone {
@@ -311,7 +345,7 @@ section[id] {
   border: 1px solid var(--messing);
   border-radius: 0;
   background: var(--messing);
-  color: var(--patina);
+  color: var(--waldgruen);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 700;
@@ -348,7 +382,7 @@ section[id] {
 }
 
 .footer-claim {
-  color: var(--messing);
+  color: var(--messing-on-dark);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -360,7 +394,7 @@ section[id] {
 }
 
 .footer-meta p {
-  color: var(--salbei);
+  color: color-mix(in srgb, var(--kalkstein) 78%, var(--salbei));
   font-size: 0.9rem;
 }
 
@@ -379,9 +413,21 @@ section[id] {
 
 .footer-legal a:hover,
 .footer-legal a[aria-current="page"] {
-  color: var(--messing);
+  color: var(--messing-on-dark);
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+.footer-legal a.nav-portal {
+  padding: 0.45rem 0.85rem;
+  border-color: var(--messing);
+  color: var(--messing-on-dark);
+}
+
+.footer-legal a.nav-portal:hover {
+  background: var(--messing);
+  color: var(--waldgruen);
+  text-decoration: none;
 }
 
 /* Legal pages */
@@ -424,6 +470,38 @@ section[id] {
 }
 
 /* Responsive */
+
+@media (max-width: 1100px) {
+  .header-inner {
+    gap: 1.1rem;
+  }
+
+  .nav {
+    gap: 1rem;
+  }
+
+  .header-phone {
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .header-inner {
+    gap: 0.7rem;
+  }
+
+  .nav {
+    gap: 0.5rem;
+  }
+
+  .nav a.nav-portal {
+    padding-inline: 0.7rem;
+  }
+
+  .header-phone {
+    padding-left: 0.7rem;
+  }
+}
 
 @media (max-width: 960px) {
   .footer-grid {
@@ -489,6 +567,14 @@ section[id] {
     padding: 0.9rem 0;
     border-top: 1px solid var(--line);
     font-size: 1rem;
+  }
+
+  .nav a.nav-portal {
+    align-self: flex-start;
+    margin-top: 0.55rem;
+    padding: 0.45rem 0.9rem;
+    border-top: 1px solid var(--messing);
+    font-size: 0.82rem;
   }
 }
 

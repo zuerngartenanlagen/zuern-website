@@ -32,8 +32,8 @@ The request, verbatim:
 
 - Castle and tree on **separate layers**, so a real castle image can replace
   the placeholder pavilion later.
-- Brand: `#1F3A36` Patina, `#A8B0A4` Salbei, `#B99A63` Messing, `#E8E3D9`
-  Kalkstein, `#292B2A` Graphit. Montserrat Bold and Regular only. Leaf logo.
+- Brand: `#0B2012` Waldgrün, `#183330` Patina, `#50645D` Salbeigrau, `#AF8B5B`
+  Messing, `#E6DFD4` Kalkstein. Montserrat Bold and Regular only. Leaf logo.
 - Copy in first person, plain German, no em dashes (site copy rules).
 - No invented facts: copy is taken from the current site.
 
