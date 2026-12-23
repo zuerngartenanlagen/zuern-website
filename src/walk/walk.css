@@ -8,10 +8,26 @@ html.lenis { scroll-behavior: auto; }
    tab show where you are. Scrolling itself is untouched. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
-.rail--nav .rail__nav { gap: 1.9rem; }
-/* Lower screens (laptops): closer together, so all six still fit. */
-@media (max-height: 860px) { .rail--nav .rail__nav { gap: 1rem; } }
-@media (max-height: 800px) { .rail--nav .rail__nav { gap: 0.5rem; } }
+.rail--nav .rail__nav { gap: 1.45rem; }
+/* Lower screens (laptops): closer together, so the rail items still fit. */
+@media (max-height: 980px) {
+  .rail { padding-block: 0.7rem; }
+  .rail--nav .rail__nav { gap: 0.55rem; }
+  .rail__nav a { padding: 0.35rem 0.2rem; }
+  .rail__nav a.nav-portal { padding: 0.45rem 0.22rem; letter-spacing: 0.08em; }
+}
+@media (max-height: 820px) {
+  .rail { padding-block: 0.4rem; }
+  .rail--nav .rail__nav { gap: 0.28rem; }
+  .rail__nav a { padding: 0.22rem 0.15rem; letter-spacing: 0.12em; }
+  .rail__nav a.nav-portal { padding: 0.32rem 0.18rem; letter-spacing: 0.06em; }
+}
+@media (max-height: 720px) {
+  .rail { padding-block: 0.25rem; }
+  .rail--nav .rail__nav { gap: 0.12rem; }
+  .rail__nav a { padding: 0.12rem 0.12rem; font-size: 0.72rem; letter-spacing: 0.1em; }
+  .rail__nav a.nav-portal { padding: 0.22rem 0.14rem; font-size: 0.7rem; letter-spacing: 0.05em; }
+}
 
 .walk { position: relative; }
 /* Rail link target for the services: part way into the walk, where they begin. */
@@ -309,9 +325,18 @@ html::-webkit-scrollbar { display: none; }
 /* On the dark footer: the Kalkstein negative of the logo, straight on the green. */
 .foot__logo { display: block; width: clamp(7.5rem, 11vw, 10rem); }
 .foot__logo img { display: block; width: 100%; height: auto; }
-.foot__legal { display: flex; gap: 1.5rem; }
+.foot__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .foot__legal a { color: var(--kalkstein); text-decoration: none; border-bottom: 1px solid var(--messing); padding-block: 0.3rem; }
 .foot__legal a:hover { color: var(--messing-on-dark); }
+.foot__legal a.nav-portal {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0.45rem 0.85rem;
+  border: 1px solid var(--messing); border-bottom-width: 1px;
+  color: var(--messing-on-dark);
+  font-family: "Montserrat", sans-serif; font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.04em; line-height: 1; white-space: nowrap; text-decoration: none;
+}
+.foot__legal a.nav-portal:hover { background: var(--messing); color: var(--waldgruen); }
 
 /* ------------------------------------------------------------------ brand -- */
 /* The small logo, a tab on the left edge: the mirror of the up/down tab,
@@ -514,6 +539,16 @@ html::-webkit-scrollbar { display: none; }
     text-decoration: none;
   }
   .walk-nav a:first-child { border-top: 0; }
+  .walk-nav a.nav-portal {
+    display: inline-flex; align-items: center; justify-content: center;
+    align-self: flex-start;
+    min-height: 44px; margin: 0.45rem 0 0.2rem; padding: 0.45rem 0.9rem;
+    border: 1px solid var(--messing);
+    color: var(--messing-ink);
+    font-family: "Montserrat", sans-serif; font-size: 0.92rem; font-weight: 700;
+    letter-spacing: 0.04em; line-height: 1; white-space: nowrap;
+  }
+  .walk-nav a.nav-portal:hover { background: var(--messing); color: var(--waldgruen); }
 
   /* One card per planning step. A sideways flick stays inside the row. */
   #planung.is-carousel-on .steps-hint {

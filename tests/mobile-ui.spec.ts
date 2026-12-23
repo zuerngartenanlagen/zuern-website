@@ -81,9 +81,12 @@ for (const browserType of [webkit, chromium]) {
       await toggle.click();
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
       await expect(nav).toBeVisible();
-      for (const label of ['Leistungen', 'Planung', 'Über mich', 'Kontakt']) {
+      for (const label of ['Leistungen', 'Planung', 'Über mich', 'Kontakt', 'Kundenportal']) {
         await expect(nav.getByRole('link', { name: label })).toBeVisible();
       }
+      const portal = nav.getByRole('link', { name: 'Kundenportal' });
+      await expect(portal).toHaveAttribute('href', 'https://kundenportal.zuern-gartenanlagen.de');
+      await expect(portal).toHaveAttribute('rel', 'noopener');
       await page.keyboard.press('Escape');
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
       await toggle.click();
