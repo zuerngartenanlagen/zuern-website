@@ -211,7 +211,7 @@ html::-webkit-scrollbar { display: none; }
 /* Cycling (phases.ts): one step at a time is lit, the others' titles recede. */
 .steps.is-cycling h3 { transition: color 800ms var(--ease); }
 .steps.is-cycling h3::before { transition: background-color 800ms var(--ease), transform 800ms var(--ease); }
-.steps.is-cycling li:not(.is-active) h3 { color: color-mix(in srgb, var(--patina) 40%, var(--kalkstein)); }
+.steps.is-cycling li:not(.is-active) h3 { color: var(--salbei); }
 .steps.is-cycling li.is-active h3::before {
   background-color: color-mix(in srgb, var(--messing) 22%, var(--kalkstein)); transform: scale(1.1);
 }
