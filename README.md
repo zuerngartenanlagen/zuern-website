@@ -11,7 +11,7 @@ Erscheinungsbild: Corporate Design nach dem offiziellen Styleguide.
 - Kalkstein `#E6DFD4`
 - Claim: GESTALTEN. PFLANZEN. LEBENSRÄUME.
 - Schrift: nur Montserrat Bold und Regular (SIL Open Font License, `public/fonts/OFL.txt`)
-- Logo: `src/assets/logo/zuern-logo.png` (hell, Patina, für helle Flächen, 640×323); auf dunklem Grund: `src/assets/logo/zuern-logo-negativ.png` (Kalkstein, 320×161); Favicon: `src/assets/logo/favicon-32.png` und `apple-touch-icon.png` (Blattmarke); Schmuck-Blatt in Messing: `src/assets/logo/zuern-mark-messing.png`
+- Logo: `src/assets/logo/zuern-logo.png` (dunkel, Patina, für helle Flächen, 640×323); auf dunklem Grund: `src/assets/logo/zuern-logo-negativ.png` (hell/cremeweiß, 800×457); Favicon: `src/assets/logo/favicon-32.png`; Home-Screen/PWA: `public/apple-touch-icon.png` (180×180), `public/icon-192.png`, `public/icon-512.png` (Blattmarke auf Waldgrün); Schmuck-Blatt in Messing: `src/assets/logo/zuern-mark-messing.png`
 
 Startseite „Schritt in den Garten“: Beim Scrollen geht man den Weg vom Haus zurück zum Teich, die Leistungen erscheinen am Weg, danach folgen Planung (die vier Phasen mit Bilderstrecke), Über mich und Kontakt. Die Filmbilder und die Werkzeuge dafür liegen unter `scrollcraft/builds/zuern-garten`.
 
