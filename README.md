@@ -2,13 +2,13 @@
 
 Landingpage für Zürn Gartenanlagen, Garten- und Landschaftsbau in Beilstein.
 
-Erscheinungsbild: Corporate Design **Patina & Messing**.
+Erscheinungsbild: Corporate Design nach dem offiziellen Styleguide.
 
-- Patinagrün `#1F3A36`
-- Salbeigrau `#A8B0A4`
-- Messing `#B99A63`
-- Kalkstein `#E8E3D9`
-- Graphit `#292B2A`
+- Waldgrün `#0B2012`
+- Patina `#183330`
+- Salbeigrau `#50645D`
+- Messing `#AF8B5B`
+- Kalkstein `#E6DFD4`
 - Claim: GESTALTEN. PFLANZEN. LEBENSRÄUME.
 - Schrift: nur Montserrat Bold und Regular (SIL Open Font License, `public/fonts/OFL.txt`)
 - Logo: `src/assets/logo/zuern-logo.png` (hell, Patina, für helle Flächen, 640×323); auf dunklem Grund: `src/assets/logo/zuern-logo-negativ.png` (Kalkstein, 320×161); Favicon: `src/assets/logo/favicon-32.png` und `apple-touch-icon.png` (Blattmarke); Schmuck-Blatt in Messing: `src/assets/logo/zuern-mark-messing.png`

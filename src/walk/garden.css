@@ -1,4 +1,4 @@
-/* Schritt in den Garten: Zürn "Patina & Messing" on the scrollcraft floor. */
+/* Schritt in den Garten: official Zürn Styleguide tokens on the scrollcraft floor. */
 
 @font-face {
   font-family: "Montserrat";
@@ -36,20 +36,23 @@
 }
 
 :root {
-  --patina: #1f3a36;
-  --salbei: #a8b0a4;
-  --messing: #b99a63;
-  --kalkstein: #e8e3d9;
-  --graphit: #292b2a;
-  --messing-ink: color-mix(in srgb, var(--messing) 68%, var(--graphit));
+  --waldgruen: #0b2012;
+  --patina: #183330;
+  --salbei: #50645d;
+  --messing: #af8b5b;
+  --kalkstein: #e6dfd4;
+  --weiss: #ffffff;
+  --messing-ink: color-mix(in srgb, var(--messing) 60%, var(--waldgruen));
+  --messing-on-dark: color-mix(in srgb, var(--messing) 92%, var(--kalkstein));
   --salbei-ink: color-mix(in srgb, var(--patina) 55%, var(--salbei));
+  --overlay: color-mix(in srgb, var(--waldgruen) 42%, var(--patina));
 
   --sc-canvas: var(--patina);
-  --sc-surface: #18302c;
+  --sc-surface: color-mix(in srgb, var(--patina) 82%, var(--waldgruen));
   --sc-ink: var(--kalkstein);
   --sc-ink-soft: color-mix(in srgb, var(--kalkstein) 78%, var(--salbei));
   --sc-accent: var(--messing);
-  --sc-accent-ink: #1b1a16;
+  --sc-accent-ink: var(--waldgruen);
   --sc-font-display: "Montserrat", system-ui, sans-serif;
   --sc-font-text: "Montserrat", system-ui, sans-serif;
 
@@ -101,25 +104,27 @@ body {
 }
 .rail__nav a[href^="tel"],
 .rail__nav a[href^="mailto"] {
-  color: var(--messing); letter-spacing: 0.1em;
+  color: var(--messing-on-dark); letter-spacing: 0.1em;
   display: inline-flex; align-items: center; gap: 0.55rem;
 }
 .rail__nav a[href^="mailto"] { text-transform: none; }
 /* Icons turn with the vertical text, reading bottom to top like it. */
 .rail__icon { width: 1rem; height: 1rem; fill: currentColor; rotate: 90deg; flex: none; }
 .rail__icon--line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.rail__nav a:hover { color: var(--messing); }
+.rail__nav a:hover { color: var(--messing-on-dark); }
 
 /* ---------------------------------------------------------------- garden -- */
 .garden { background: var(--patina); }
-.garden__stage { background: #202a26; }
+.garden__stage { background: var(--overlay); }
 
 .garden__scrim { position: absolute; pointer-events: none; }
 
 .garden__scrim--arrive {
   inset: 0;
   background: radial-gradient(ellipse 60% 55% at calc(50% - var(--rail) / 2) 50%,
-    rgb(20 36 33 / 0.84) 0%, rgb(20 36 33 / 0.55) 60%, rgb(20 36 33 / 0.25) 100%);
+    color-mix(in srgb, var(--overlay) 84%, transparent) 0%,
+    color-mix(in srgb, var(--overlay) 55%, transparent) 60%,
+    color-mix(in srgb, var(--overlay) 25%, transparent) 100%);
 }
 
 .garden__open,
@@ -136,8 +141,8 @@ body {
   display: flex; flex-direction: column; justify-content: center;
   padding: 3rem clamp(2rem, 4vw, 4rem) 3rem var(--gutter);
   box-sizing: border-box;
-  background: var(--kalkstein); color: var(--graphit);
-  box-shadow: 1px 0 0 color-mix(in srgb, var(--messing) 60%, transparent), 12px 0 40px rgb(10 18 16 / 0.25);
+  background: var(--kalkstein); color: var(--waldgruen);
+  box-shadow: 1px 0 0 color-mix(in srgb, var(--messing) 60%, transparent), 12px 0 40px color-mix(in srgb, var(--waldgruen) 25%, transparent);
 }
 .garden__logo { display: block; width: min(20rem, 100%); height: auto; }
 .claim {
@@ -155,10 +160,10 @@ body {
 }
 .claim span:nth-child(2) { animation-delay: 4s; }
 .claim span:nth-child(3) { animation-delay: 8s; }
-.claim__accent { --rest: var(--messing); animation-name: claim-turn-brass; }
+.claim__accent { --rest: var(--messing-ink); animation-name: claim-turn-brass; }
 @keyframes claim-turn {
   0%, 33%, 100% { color: var(--rest); }
-  8% { color: var(--messing); }
+  8% { color: var(--messing-ink); }
   20% { color: var(--salbei-ink); }
 }
 @keyframes claim-turn-brass {
@@ -168,7 +173,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .claim span { animation: none; color: var(--rest); }
-  .claim__accent { color: var(--messing); }
+  .claim__accent { color: var(--messing-ink); }
 }
 
 /* A quick hello over the garden, to the right of the opening panel: a speech
@@ -189,7 +194,7 @@ body {
   order: 2;
   width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; flex: none;
   border: 2px solid var(--messing);
-  box-shadow: 0 2px 6px rgb(10 18 16 / 0.18);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--waldgruen) 18%, transparent);
   filter: var(--bild);
   animation: hello-face 500ms var(--ease) 700ms both;
 }
@@ -204,7 +209,7 @@ body {
 }
 .hello__bubble strong {
   display: block; margin-bottom: 0.1rem;
-  font-size: 1.42rem; font-weight: 600; color: var(--messing);
+  font-size: 1.42rem; font-weight: 600; color: var(--messing-on-dark);
 }
 /* The tail points down at his face. */
 .hello__bubble::before {
@@ -245,11 +250,11 @@ body {
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
   border-bottom: 1px solid var(--messing); padding-block: 0.2rem;
 }
-.garden__link:hover { color: var(--messing); }
+.garden__link:hover { color: var(--messing-on-dark); }
 .garden__link, .garden__link span { white-space: nowrap; }
 .call {
   display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%;
-  background: var(--messing); color: var(--patina);
+  background: var(--messing); color: var(--waldgruen);
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.18), 0 8px 20px rgb(0 0 0 / 0.2);
   transition: background-color 200ms var(--ease), transform 200ms var(--ease);
 }
@@ -262,7 +267,7 @@ body {
 
 .foot {
   max-width: 72rem; margin: clamp(4rem, 10vw, 7rem) auto 0; padding-block: 1.75rem 2rem;
-  font-size: 0.8rem; letter-spacing: 0.08em; color: color-mix(in srgb, var(--graphit) 70%, var(--kalkstein));
+  font-size: 0.8rem; letter-spacing: 0.08em; color: var(--salbei);
   border-top: 1px solid color-mix(in srgb, var(--patina) 20%, transparent);
 }
 
@@ -272,7 +277,9 @@ body {
   
   .garden__scrim--arrive {
     background: radial-gradient(ellipse 90% 50% at 50% 50%,
-      rgb(20 36 33 / 0.86) 0%, rgb(20 36 33 / 0.6) 60%, rgb(20 36 33 / 0.3) 100%);
+      color-mix(in srgb, var(--overlay) 86%, transparent) 0%,
+      color-mix(in srgb, var(--overlay) 60%, transparent) 60%,
+      color-mix(in srgb, var(--overlay) 30%, transparent) 100%);
   }
   /* Even margins, wide enough on both sides to stay clear of the dots. */
   .garden__arrive { left: 50%; width: calc(100% - 2 * (var(--gutter) + 1.9rem)); }
@@ -283,7 +290,7 @@ body {
   .garden__open {
     inset: 0 0 auto 0; width: auto;
     padding: max(2rem, env(safe-area-inset-top)) var(--gutter) 2rem;
-    box-shadow: 0 1px 0 color-mix(in srgb, var(--messing) 60%, transparent), 0 12px 40px rgb(10 18 16 / 0.25);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--messing) 60%, transparent), 0 12px 40px color-mix(in srgb, var(--waldgruen) 25%, transparent);
   }
   .garden__logo { width: min(13rem, 62%); }
   .claim { margin-top: 1.5rem; font-size: clamp(2rem, 9vw, 2.6rem); }
@@ -315,7 +322,7 @@ body {
     opacity: 1 !important; transform: none !important; visibility: visible;
   }
   .hello { width: auto; max-width: 30rem; align-self: end; }
-  .garden__arrive { width: auto; max-width: 34rem; padding: 2rem; background: rgb(20 36 33 / 0.88); }
+  .garden__arrive { width: auto; max-width: 34rem; padding: 2rem; background: color-mix(in srgb, var(--overlay) 88%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 760px) {
   .garden__stage { padding-right: var(--gutter); justify-content: flex-end; }

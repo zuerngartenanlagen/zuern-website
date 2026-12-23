@@ -1,0 +1,9 @@
+{
+  "name": "Zürn Gartenanlagen",
+  "short_name": "Zürn",
+  "lang": "de",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#E6DFD4",
+  "theme_color": "#183330"
+}
